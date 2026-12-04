@@ -45,6 +45,7 @@ flowchart LR
             P_D["Ficha del Propietario"]
             P_E["Editar Propietario"]
             P_X["Dar de baja propietario"]
+            P_A["Dar de alta propietario"]
         end
 
         subgraph MASCOTAS["Mascotas"]
@@ -54,6 +55,7 @@ flowchart LR
             M_D["Detalle de la mascota"]
             M_E["Editar mascota"]
             M_X["Dar de baja a una mascota"]
+            M_A["Dar de alta a una mascota"]
         end
 
         subgraph CITAS["Citas"]
@@ -100,6 +102,7 @@ flowchart LR
             A_SD["Detalle del servicio"]
             A_SE["Editar servicio"]
             A_SX["Dar de baja servicio"]
+            A_SA["Dar de alta servicio"]
         end
 
         subgraph VETERINARIOS["Personal veterinario"]
@@ -109,6 +112,7 @@ flowchart LR
             A_VD["Detalle del veterinario"]
             A_VE["Editar veterinario"]
             A_VX["Dar de baja veterinario"]
+            A_VA["Dar de alta veterinario"]
         end
 
         subgraph RECEPCIONISTAS["Personal recepcionista"]
@@ -118,6 +122,7 @@ flowchart LR
             A_RD["Detalle de la recepcionista"]
             A_RE["Editar recepcionista"]
             A_RX["Dar de baja recepcionista"]
+            A_RA["Dar de alta recepcionista"]
         end
 
         subgraph BITACORA["Bitácora y auditoría"]
@@ -164,6 +169,9 @@ flowchart LR
     P_E -.->|"Cancelar"| P_L
     P_X -->|"Confirmar baja"| P_L
     P_X -.->|"Cancelar"| P_L
+    P_L -->|"Estado Inactivo: Dar de alta"| P_A
+    P_A -->|"Confirmar alta"| P_L
+    P_A -.->|"Cancelar"| P_L
 
     %% ── Mascotas ──
     M_L -->|"Buscar"| M_L
@@ -179,6 +187,9 @@ flowchart LR
     M_E -.->|"Cancelar"| M_L
     M_X -->|"Confirmar baja"| M_L
     M_X -.->|"Cancelar"| M_L
+    M_L -->|"Estado Inactivo: Dar de alta"| M_A
+    M_A -->|"Confirmar alta"| M_L
+    M_A -.->|"Cancelar"| M_L
 
     %% ── Citas ──
     C_L -->|"Buscar"| C_L
@@ -257,8 +268,11 @@ flowchart LR
     A_SD -.->|"Volver"| A_SL
     A_SE -->|"Guardar cambios"| A_SL
     A_SE -.->|"Cancelar"| A_SL
-    A_SX -->|"Confirmar"| A_SL
+    A_SX -->|"Confirmar baja"| A_SL
     A_SX -.->|"Cancelar"| A_SL
+    A_SL -->|"Estado Inactivo: Dar de alta"| A_SA
+    A_SA -->|"Confirmar alta"| A_SL
+    A_SA -.->|"Cancelar"| A_SL
 
     %% ── Personal veterinario ──
     A_VL -->|"Buscar"| A_VL
@@ -272,8 +286,11 @@ flowchart LR
     A_VD -.->|"Volver"| A_VL
     A_VE -->|"Guardar cambios"| A_VL
     A_VE -.->|"Cancelar"| A_VL
-    A_VX -->|"Confirmar"| A_VL
+    A_VX -->|"Confirmar baja"| A_VL
     A_VX -.->|"Cancelar"| A_VL
+    A_VL -->|"Estado Inactivo: Dar de alta"| A_VA
+    A_VA -->|"Confirmar alta"| A_VL
+    A_VA -.->|"Cancelar"| A_VL
 
     %% ── Personal recepcionista ──
     A_RL -->|"Buscar"| A_RL
@@ -287,8 +304,11 @@ flowchart LR
     A_RD -.->|"Volver"| A_RL
     A_RE -->|"Guardar cambios"| A_RL
     A_RE -.->|"Cancelar"| A_RL
-    A_RX -->|"Confirmar"| A_RL
+    A_RX -->|"Confirmar baja"| A_RL
     A_RX -.->|"Cancelar"| A_RL
+    A_RL -->|"Estado Inactivo: Dar de alta"| A_RA
+    A_RA -->|"Confirmar alta"| A_RL
+    A_RA -.->|"Cancelar"| A_RL
 
     %% ── Bitácora y auditoría ──
     A_BL -->|"Filtrar"| A_BL
@@ -302,9 +322,9 @@ flowchart LR
     classDef vet fill:#A78BFA,stroke:#4C1D95,stroke-width:1.5px,color:#000000
     classDef adm fill:#FB923C,stroke:#9A3412,stroke-width:1.5px,color:#000000
     class LOGIN login
-    class P_L,P_N,P_D,P_E,P_X,M_L,M_N,M_D,M_E,M_X,C_L,C_N,C_D,C_R,C_X,S_R rec
+    class P_L,P_N,P_D,P_E,P_X,P_A,M_L,M_N,M_D,M_E,M_X,M_A,C_L,C_N,C_D,C_R,C_X,S_R rec
     class V_AG,V_DC,V_RA,V_CA,V_HC,V_HCD,V_AD vet
-    class A_SL,A_SN,A_SD,A_SE,A_SX,A_VL,A_VN,A_VD,A_VE,A_VX,A_RL,A_RN,A_RD,A_RE,A_RX,A_BL,A_BD adm
+    class A_SL,A_SN,A_SD,A_SE,A_SX,A_SA,A_VL,A_VN,A_VD,A_VE,A_VX,A_VA,A_RL,A_RN,A_RD,A_RE,A_RX,A_RA,A_BL,A_BD adm
 
     %% Paquetes: tonos pastel
     style RECEPCION fill:#E6F6EC,stroke:#7FC49B,stroke-width:1.5px,color:#000000
