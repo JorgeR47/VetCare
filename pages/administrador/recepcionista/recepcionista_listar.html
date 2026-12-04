@@ -35,7 +35,7 @@
     </div>
   </header>
 
-  <main class="contenedor seccion-principal">
+  <main class="contenedor seccion-principal listado-estado">
     <div class="encabezado-pagina">
       <p class="texto-secundario">Administrador &gt; Personal recepcionista</p>
       <h1 class="titulo-pagina">Personal Recepcionista</h1>
@@ -46,6 +46,7 @@
     <p id="msj-registrado" class="mensaje mensaje--exito aviso-accion espacio-abajo" role="status">Recepcionista registrada correctamente.</p>
     <p id="msj-editado" class="mensaje mensaje--exito aviso-accion espacio-abajo" role="status">Cambios de la recepcionista guardados correctamente.</p>
     <p id="msj-baja" class="mensaje mensaje--exito aviso-accion espacio-abajo" role="status">Recepcionista dada de baja correctamente.</p>
+    <p id="msj-alta" class="mensaje mensaje--exito aviso-accion espacio-abajo" role="status">Recepcionista dada de alta correctamente. Su cuenta de acceso vuelve a estar habilitada.</p>
 
     <div class="barra-acciones espacio-abajo">
       <!-- Buscador -->
@@ -56,6 +57,15 @@
         </div>
         <button class="boton" type="submit">Buscar</button>
       </form>
+
+      <!-- Filtro de estado: al elegir Inactivo se muestran las recepcionistas dadas de baja con la acción "Dar de alta" -->
+      <div class="campo filtro-estado">
+        <label for="filtro-estado">Estado</label>
+        <select id="filtro-estado" name="estado">
+          <option value="activo" selected>Activo</option>
+          <option value="inactivo">Inactivo</option>
+        </select>
+      </div>
 
       <a class="boton" href="#ventana-nuevo">+ Registrar</a>
     </div>
@@ -123,6 +133,23 @@
               <a href="#ventana-dar-baja">Dar de baja</a>
             </td>
           </tr>
+          <!-- Registros en estado Inactivo: solo se muestran al elegir Inactivo en el filtro de estado -->
+          <tr data-estado="inactivo">
+            <td><strong>1720583641</strong></td>
+            <td>Daniela Alejandra</td>
+            <td>Ponce Vaca</td>
+            <td>
+              <a href="#ventana-dar-alta">Dar de alta</a>
+            </td>
+          </tr>
+          <tr data-estado="inactivo">
+            <td><strong>0918274563</strong></td>
+            <td>Verónica Paola</td>
+            <td>Loor Mendoza</td>
+            <td>
+              <a href="#ventana-dar-alta">Dar de alta</a>
+            </td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -152,6 +179,11 @@
   <div class="modal" id="ventana-dar-baja" role="dialog" aria-modal="true" aria-label="Dar de baja recepcionista">
     <div class="modal__ventana modal__ventana--incrustada tarjeta">
       <iframe src="recepcionista_dar_baja.html" title="Dar de baja recepcionista"></iframe>
+    </div>
+  </div>
+  <div class="modal" id="ventana-dar-alta" role="dialog" aria-modal="true" aria-label="Dar de alta recepcionista">
+    <div class="modal__ventana modal__ventana--incrustada tarjeta">
+      <iframe src="recepcionista_dar_alta.html" title="Dar de alta recepcionista"></iframe>
     </div>
   </div>
 </body>

@@ -35,7 +35,7 @@
     </div>
   </header>
 
-  <main class="contenedor seccion-principal">
+  <main class="contenedor seccion-principal listado-estado">
     <div class="encabezado-pagina">
       <p class="texto-secundario">Administrador &gt; Personal veterinario</p>
       <h1 class="titulo-pagina">Personal Veterinario</h1>
@@ -46,6 +46,7 @@
     <p id="msj-registrado" class="mensaje mensaje--exito aviso-accion espacio-abajo" role="status">Veterinario registrado correctamente.</p>
     <p id="msj-editado" class="mensaje mensaje--exito aviso-accion espacio-abajo" role="status">Cambios del veterinario guardados correctamente.</p>
     <p id="msj-baja" class="mensaje mensaje--exito aviso-accion espacio-abajo" role="status">Veterinario dado de baja correctamente.</p>
+    <p id="msj-alta" class="mensaje mensaje--exito aviso-accion espacio-abajo" role="status">Veterinario dado de alta correctamente. Su cuenta de acceso vuelve a estar habilitada.</p>
 
     <div class="barra-acciones espacio-abajo">
       <!-- Buscador -->
@@ -56,6 +57,15 @@
         </div>
         <button class="boton" type="submit">Buscar</button>
       </form>
+
+      <!-- Filtro de estado: al elegir Inactivo se muestran los veterinarios dados de baja con la acción "Dar de alta" -->
+      <div class="campo filtro-estado">
+        <label for="filtro-estado">Estado</label>
+        <select id="filtro-estado" name="estado">
+          <option value="activo" selected>Activo</option>
+          <option value="inactivo">Inactivo</option>
+        </select>
+      </div>
 
       <a class="boton" href="#ventana-nuevo">+ Registrar</a>
     </div>
@@ -129,6 +139,25 @@
               <a href="#ventana-dar-baja">Dar de baja</a>
             </td>
           </tr>
+          <!-- Registros en estado Inactivo: solo se muestran al elegir Inactivo en el filtro de estado -->
+          <tr data-estado="inactivo">
+            <td><strong>1716482937</strong></td>
+            <td>Rodrigo Esteban</td>
+            <td>Villacís Proaño</td>
+            <td>Odontología</td>
+            <td>
+              <a href="#ventana-dar-alta">Dar de alta</a>
+            </td>
+          </tr>
+          <tr data-estado="inactivo">
+            <td><strong>0915738264</strong></td>
+            <td>Natalia Fernanda</td>
+            <td>Bravo Cedeño</td>
+            <td>Cardiología</td>
+            <td>
+              <a href="#ventana-dar-alta">Dar de alta</a>
+            </td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -158,6 +187,11 @@
   <div class="modal" id="ventana-dar-baja" role="dialog" aria-modal="true" aria-label="Dar de baja veterinario">
     <div class="modal__ventana modal__ventana--incrustada tarjeta">
       <iframe src="veterinario_dar_baja.html" title="Dar de baja veterinario"></iframe>
+    </div>
+  </div>
+  <div class="modal" id="ventana-dar-alta" role="dialog" aria-modal="true" aria-label="Dar de alta veterinario">
+    <div class="modal__ventana modal__ventana--incrustada tarjeta">
+      <iframe src="veterinario_dar_alta.html" title="Dar de alta veterinario"></iframe>
     </div>
   </div>
 </body>

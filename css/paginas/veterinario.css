@@ -114,11 +114,6 @@
   font-size: 12px;
 }
 
-.estado--inactiva {
-  background: #edf0f0;
-  color: #52615f;
-}
-
 .estado--cancelada {
   background: #fff2f0;
   color: var(--color-error);

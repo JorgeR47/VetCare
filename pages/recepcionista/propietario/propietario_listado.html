@@ -26,7 +26,7 @@
     </div>
   </header>
 
-  <main class="contenedor seccion-principal">
+  <main class="contenedor seccion-principal listado-estado">
     <div class="encabezado-pagina">
       <h1 class="titulo-pagina">Listado de Propietarios</h1>
       <p class="texto-secundario">Busca y administra la información de contacto y mascotas de los clientes.</p>
@@ -36,6 +36,7 @@
     <p id="msj-registrado" class="mensaje mensaje--exito aviso-accion espacio-abajo" role="status">Propietario registrado correctamente.</p>
     <p id="msj-editado" class="mensaje mensaje--exito aviso-accion espacio-abajo" role="status">Cambios del propietario guardados correctamente.</p>
     <p id="msj-baja" class="mensaje mensaje--exito aviso-accion espacio-abajo" role="status">Propietario dado de baja correctamente.</p>
+    <p id="msj-alta" class="mensaje mensaje--exito aviso-accion espacio-abajo" role="status">Propietario dado de alta correctamente. Vuelve a estar en estado Activo.</p>
 
     <div class="barra-acciones espacio-abajo">
       <!-- Buscador -->
@@ -46,7 +47,16 @@
             placeholder="Cédula, nombre, apellido, teléfono o correo">
         </div>
         <button class="boton" type="submit">Buscar</button>
-      </form> 
+      </form>
+
+      <!-- Filtro de estado: al elegir Inactivo se muestran los propietarios dados de baja con la acción "Dar de alta" -->
+      <div class="campo filtro-estado">
+        <label for="filtro-estado">Estado</label>
+        <select id="filtro-estado" name="estado">
+          <option value="activo" selected>Activo</option>
+          <option value="inactivo">Inactivo</option>
+        </select>
+      </div>
 
       <a class="boton" href="#ventana-nuevo">+ Nuevo propietario</a>
     </div>
@@ -60,9 +70,9 @@
             <th scope="col">Cédula</th>
             <th scope="col">Nombres</th>
             <th scope="col">Apellidos</th>
-            <th scope="col">Celular</th>
-            <th scope="col">Correo</th>
-            <th scope="col">Dirección</th>
+            <th scope="col">Número de teléfono de celular</th>
+            <th scope="col">Correo Electrónico</th>
+            <th scope="col">Dirección de domicilio</th>
             <th scope="col">Acciones</th>
           </tr>
         </thead>
@@ -145,6 +155,29 @@
               <a href="#ventana-eliminar">Dar de baja</a>
             </td>
           </tr>
+          <!-- Propietarios en estado Inactivo: solo se muestran al elegir Inactivo en el filtro de estado -->
+          <tr data-estado="inactivo">
+            <td><strong>1712983465</strong></td>
+            <td>Patricio Javier</td>
+            <td>Cevallos Ruiz</td>
+            <td>0991478523</td>
+            <td>patricio.cevallos@gmail.com</td>
+            <td>Av. Eloy Alfaro N32-45 y Portugal</td>
+            <td>
+              <a href="#ventana-alta">Dar de alta</a>
+            </td>
+          </tr>
+          <tr data-estado="inactivo">
+            <td><strong>0926471358</strong></td>
+            <td>Gabriela Isabel</td>
+            <td>Montalvo Ortiz</td>
+            <td>0986325147</td>
+            <td>gabriela.montalvo@hotmail.com</td>
+            <td>Calle Japón E5-12 y Naciones Unidas</td>
+            <td>
+              <a href="#ventana-alta">Dar de alta</a>
+            </td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -167,6 +200,11 @@
   <div class="modal" id="ventana-eliminar">
     <div class="modal__ventana modal__ventana--incrustada tarjeta">
       <iframe src="propietario_dar_baja.html" title="Dar de baja a un propietario"></iframe>
+    </div>
+  </div>
+  <div class="modal" id="ventana-alta">
+    <div class="modal__ventana modal__ventana--incrustada tarjeta">
+      <iframe src="propietario_dar_alta.html" title="Dar de alta a un propietario"></iframe>
     </div>
   </div>
 

@@ -650,6 +650,35 @@ body:has(.modal--visible) {
   border-color: var(--color-exito);
 }
 
+/* Etiqueta de estado Inactivo (registros dados de baja) */
+.estado--inactivo {
+  background-color: #f1f1f1;
+  color: #5f5f5f;
+}
+
+/* ---------- Filtro de estado Activo / Inactivo (dar de alta) ----------
+   Solo con CSS (:has). Por defecto el listado muestra los registros en
+   estado Activo; al elegir "Inactivo" en el select #filtro-estado se
+   muestran solo las filas con data-estado="inactivo", que tienen la
+   acción "Dar de alta". */
+.filtro-estado {
+  flex: 0 0 auto;
+  min-width: 180px;
+  margin-bottom: 0;
+}
+
+.listado-estado tbody tr[data-estado="inactivo"] {
+  display: none;
+}
+
+.listado-estado:has(#filtro-estado option[value="inactivo"]:checked) tbody tr[data-estado="inactivo"] {
+  display: table-row;
+}
+
+.listado-estado:has(#filtro-estado option[value="inactivo"]:checked) tbody tr:not([data-estado="inactivo"]) {
+  display: none;
+}
+
 /* ===================================================
    PUNTOS DE QUIEBRE (responsive)
    Van al final para sobrescribir las reglas de arriba.

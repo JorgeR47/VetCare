@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dar de alta propietario | VetCare</title>
+  <link rel="stylesheet" href="../../../css/estilos.css">
+</head>
+
+<body>
+  <main class="contenedor seccion-principal popup-propietario">
+    <div class="encabezado-pagina">
+      <h1 class="titulo-pagina">Dar de alta propietario</h1>
+      <p class="texto-secundario">¿Confirmas el alta de este propietario?</p>
+    </div>
+
+    <!-- Confirmación de alta: el propietario vuelve al estado Activo -->
+    <div class="tarjeta panel">
+      <dl class="datos">
+        <div>
+          <dt>Cédula</dt>
+          <dd>1712983465</dd>
+        </div>
+        <div>
+          <dt>Nombre completo</dt>
+          <dd>Patricio Javier Cevallos Ruiz</dd>
+        </div>
+        <div>
+          <dt>Número de teléfono de celular</dt>
+          <dd>0991478523</dd>
+        </div>
+        <div>
+          <dt>Correo Electrónico</dt>
+          <dd>patricio.cevallos@gmail.com</dd>
+        </div>
+        <div>
+          <dt>Dirección de domicilio</dt>
+          <dd>Av. Eloy Alfaro N32-45 y Portugal</dd>
+        </div>
+        <div>
+          <dt>Estado</dt>
+          <dd>Inactivo</dd>
+        </div>
+      </dl>
+
+      <p class="mensaje mensaje--exito">
+        El propietario pasará al estado <strong>ACTIVO</strong> y volverá a aparecer en el listado. Podrá agendar
+        citas nuevamente.
+      </p>
+
+      <form action="propietario_listado.html#msj-alta" method="get" target="_top">
+        <div class="campo espacio-abajo">
+          <label for="motivo">Motivo del alta</label>
+          <textarea id="motivo" name="motivo" rows="3" minlength="10" maxlength="200"
+            title="Escribe el motivo del alta con al menos 10 y máximo 200 caracteres." required></textarea>
+        </div>
+        <div class="botonera">
+          <button class="boton" type="submit">Confirmar alta</button>
+          <a class="boton boton--secundario" href="propietario_listado.html" target="_top">Cancelar</a>
+        </div>
+      </form>
+    </div>
+  </main>
+</body>
+
+</html>
