@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dar de alta servicio | VetCare</title>
+  <link rel="stylesheet" href="../../../css/estilos.css">
+  <link rel="stylesheet" href="../../../css/paginas/administrador.css">
+</head>
+
+<!-- Contenido que se muestra dentro del iframe del modal de servicio_listar.html.
+     Los enlaces y formularios usan target="_top" para volver a la ventana completa. -->
+<body class="contenido-modal">
+  <h1 class="modal__titulo">Dar de alta servicio</h1>
+  <p class="texto-secundario">Revisa la información antes de confirmar el alta.</p>
+
+  <dl class="datos">
+    <div>
+      <dt>Nombre</dt>
+      <dd>Ecografía</dd>
+    </div>
+    <div>
+      <dt>Precio (USD)</dt>
+      <dd>$ 45.00</dd>
+    </div>
+    <div>
+      <dt>Descripción</dt>
+      <dd>Estudio por imagen para evaluar órganos internos.</dd>
+    </div>
+    <div>
+      <dt>Requisitos previos</dt>
+      <dd>
+      Orden de un veterinario<br>
+      Ayuno de 6 horas
+      </dd>
+    </div>
+    <div>
+      <dt>Estado</dt>
+      <dd><span class="estado estado--inactivo">Inactivo</span></dd>
+    </div>
+  </dl>
+
+  <form class="formulario" action="servicio_listar.html#msj-alta" method="get" target="_top">
+    <div class="campo">
+      <label for="motivo">Motivo de alta</label>
+      <textarea id="motivo" name="motivo" minlength="10" maxlength="200"
+        placeholder="Describe el motivo (10 a 200 caracteres)" required></textarea>
+    </div>
+
+    <p class="mensaje mensaje--exito">El servicio pasará a estado Activo y podrá elegirse nuevamente al agendar una cita.</p>
+
+    <div class="botonera">
+      <button class="boton" type="submit">Confirmar alta</button>
+      <a class="boton boton--secundario" href="servicio_listar.html" target="_top">Cancelar</a>
+    </div>
+  </form>
+</body>
+
+</html>
